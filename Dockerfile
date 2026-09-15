@@ -21,9 +21,10 @@ RUN if [ "${RUNNER}" != "github" ]; then \
         locales \ 
         tzdata \
         curl \
+        ripgrep \
         dumb-init  \
     && locale-gen en_US.UTF-8  \
-    && curl -fsSL https://chatgpt.com/codex/install.sh | sh \
+    && curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=true sh \
     && if [ "${RUNNER}" = "github" ]; then \
         sed -i -E 's/(archive|security|ports).ubuntu.(org|com)/mirrors.aliyun.com/g' /etc/apt/sources.list.d/ubuntu.sources; \
     fi \ 
