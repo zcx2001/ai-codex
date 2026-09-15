@@ -4,13 +4,15 @@ ARG RUNNER=local
 
 ENV DEBIAN_FRONTEND=noninteractive
 
+# 设置codex环境变量
+ENV PATH="/root/.local/bin:${PATH}"
+
 # 修正中文显示
 ENV LANG=en_US.UTF-8
 ENV LANGUAGE=en_US:en
 ENV LC_ALL=en_US.UTF-8
 
 RUN if [ "${RUNNER}" != "github" ]; then \
-        sed -i -E 's/(archive|security|ports).ubuntu.(org|com)/mirrors.aliyun.com/g' /etc/apt/sources.list; \
         sed -i -E 's/(archive|security|ports).ubuntu.(org|com)/mirrors.aliyun.com/g' /etc/apt/sources.list.d/ubuntu.sources; \
     fi \ 
     && apt-get update && apt-get upgrade -y  \
@@ -18,6 +20,14 @@ RUN if [ "${RUNNER}" != "github" ]; then \
         ca-certificates \
         locales \ 
         tzdata \
+        curl \
         dumb-init  \
     && locale-gen en_US.UTF-8  \
+    && curl -fsSL https://chatgpt.com/codex/install.sh | sh \
+    && if [ "${RUNNER}" = "github" ]; then \
+        sed -i -E 's/(archive|security|ports).ubuntu.(org|com)/mirrors.aliyun.com/g' /etc/apt/sources.list.d/ubuntu.sources; \
+    fi \ 
     && rm -rf /var/lib/apt/lists/*
+
+ENTRYPOINT ["dumb-init", "--"]
+CMD [ "bash" ]
