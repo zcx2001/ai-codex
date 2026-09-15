@@ -20,7 +20,10 @@ RUN if [ "${RUNNER}" != "github" ]; then \
         ca-certificates \
         locales \ 
         tzdata \
-        curl \
+        curl wget \
+        unzip \
+        jq \
+        git python3 python3-pip python3-venv \
         ripgrep \
         dumb-init  \
     && locale-gen en_US.UTF-8  \
